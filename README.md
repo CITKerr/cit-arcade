@@ -14,14 +14,13 @@ Then open `http://127.0.0.1:9000`. Use an unprivileged port (1024–65535) when 
 
 ## Run locally
 
-On Windows with PowerShell 5.1 or later:
+On Windows, double-click `Start Arcade.bat`. Press Enter to use port `8765`, or type an available port. It starts the server and opens the arcade in your browser. Keep the console window open while playing; press `Ctrl+C` there to stop the server. No extra software is needed beyond Windows PowerShell.
+
+Uploaded games are saved in the `data` folder next to `server.ps1` and remain available after restarting the server. To start it manually instead:
 
 ```powershell
-Set-Location "C:\Apps\CIT Arcade"
-powershell -ExecutionPolicy Bypass -File .\server.ps1
+powershell -ExecutionPolicy Bypass -File .\server.ps1 -Port 8765 -OpenBrowser
 ```
-
-Open [http://127.0.0.1:8765](http://127.0.0.1:8765). Keep the PowerShell window open while using the arcade; press `Ctrl+C` there to stop it. Uploaded games are saved in the `data` folder next to `server.ps1` and remain available after restarting the server.
 
 ## Linux server
 

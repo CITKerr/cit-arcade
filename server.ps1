@@ -1,6 +1,7 @@
 param(
     [string]$BindAddress = "127.0.0.1",
-    [int]$Port = 8765
+    [int]$Port = 8765,
+    [switch]$OpenBrowser
 )
 
 $ErrorActionPreference = "Stop"
@@ -411,6 +412,14 @@ else {
     Write-Host ("CIT Arcade is running at http://{0}:{1}/" -f $BindAddress, $Port)
 }
 Write-Host "Press Ctrl+C to stop. Uploaded games are stored in: $DataDirectory"
+if ($OpenBrowser) {
+    try {
+        Start-Process -FilePath ("http://127.0.0.1:{0}/" -f $Port) | Out-Null
+    }
+    catch {
+        Write-Warning "Couldn't open a browser automatically. Visit http://127.0.0.1:$Port/ instead."
+    }
+}
 
 try {
     while ($true) {
