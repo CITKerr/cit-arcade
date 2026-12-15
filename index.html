@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111522">
+  <meta name="description" content="A shared arcade for games made by the CIT community.">
+  <title>CIT Arcade — made by us, played together</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="CIT Arcade home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+        <span class="brand-name">CIT<span>ARCADE</span></span>
+      </a>
+      <div class="topbar-right">
+        <span class="community-pill"><span class="live-dot"></span> COMMUNITY LIBRARY</span>
+        <button class="button button-primary button-small" id="uploadButton" type="button">
+          <span class="button-plus" aria-hidden="true">+</span> Upload a game
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> THE CIT GAME ROOM</p>
+          <h1>Made by us.<br><span>Played together.</span></h1>
+          <p class="hero-description">A little corner of the internet for the games we dream up, build, and share. Pick a game and jump in.</p>
+          <button class="button button-bright" id="heroUploadButton" type="button">
+            Share what you made <span aria-hidden="true">↗</span>
+          </button>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-orbit orbit-one"></div>
+          <div class="art-orbit orbit-two"></div>
+          <div class="art-spark spark-one">✳</div>
+          <div class="art-spark spark-two">✦</div>
+          <div class="art-console">
+            <div class="console-screen">
+              <span class="screen-pixel pixel-one"></span><span class="screen-pixel pixel-two"></span>
+              <span class="screen-pixel pixel-three"></span><span class="screen-pixel pixel-four"></span>
+              <span class="screen-sun"></span><span class="screen-ground"></span>
+            </div>
+            <div class="console-controls">
+              <span class="dpad"><i></i></span>
+              <span class="control-dot"></span><span class="control-dot control-dot-small"></span>
+            </div>
+            <span class="console-label">CIT · 001</span>
+          </div>
+          <div class="art-caption">PRESS START<br><span>AND MAKE SOMETHING</span></div>
+        </div>
+        <div class="hero-index"><span>01</span> / THE ARCADE</div>
+      </section>
+
+      <section class="library" id="library">
+        <div class="library-heading">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> THE COLLECTION</p>
+            <h2>Find your next <span>favorite.</span></h2>
+          </div>
+          <p class="library-intro">Every game here started as someone's idea.<br>Maybe yours is next.</p>
+        </div>
+
+        <div class="library-toolbar">
+          <div class="filter-tabs" role="group" aria-label="Filter games">
+            <button class="filter-button is-active" data-filter="all" type="button">All games <span id="allCount">0</span></button>
+            <button class="filter-button" data-filter="html" type="button">Play in browser</button>
+            <button class="filter-button" data-filter="exe" type="button">Windows games</button>
+          </div>
+          <label class="search-box">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><path d="m13 13 4 4"></path></svg>
+            <input id="searchInput" type="search" placeholder="Find a game..." autocomplete="off" aria-label="Search games">
+            <kbd>/</kbd>
+          </label>
+        </div>
+
+        <div class="results-line">
+          <span id="resultsLabel">Loading the library<span class="loading-dots">...</span></span>
+          <span class="sort-label">SHARED CIT LIBRARY <span class="sort-star">✳</span></span>
+        </div>
+
+        <div class="game-grid" id="gameGrid" aria-live="polite"></div>
+        <div class="empty-state" id="emptyState" hidden>
+          <div class="empty-icon" aria-hidden="true"><span>+</span><i></i></div>
+          <p class="eyebrow">IT'S A BLANK CANVAS</p>
+          <h3 id="emptyTitle">Your arcade starts here.</h3>
+          <p id="emptyCopy">Be the first to add a game you made. Your friends will thank you.</p>
+          <button class="button button-primary" id="emptyUploadButton" type="button">Upload the first game <span aria-hidden="true">↗</span></button>
+        </div>
+        <div class="library-error" id="libraryError" hidden>
+          <p>We couldn't reach the game library. Check that the arcade server is running, then try again.</p>
+          <button class="button button-outline" id="retryButton" type="button">Try again</button>
+        </div>
+      </section>
+
+      <section class="share-banner">
+        <div class="share-spark" aria-hidden="true">✳</div>
+        <div>
+          <p class="eyebrow">YOUR MOVE</p>
+          <h2>Have a game to share?</h2>
+          <p>Made something fun, weird, or wonderfully unfinished? It belongs here.</p>
+        </div>
+        <button class="button button-dark" id="bannerUploadButton" type="button">Add your game <span aria-hidden="true">↗</span></button>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <a class="brand brand-footer" href="/" aria-label="CIT Arcade home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+        <span class="brand-name">CIT<span>ARCADE</span></span>
+      </a>
+      <p>Built by the community. Played by everybody.</p>
+      <a href="#library" class="back-to-top">BACK TO TOP ↑</a>
+    </footer>
+    <p class="safety-note">HTML games run in a restricted browser frame. Windows games are downloads only. Only open files from people you trust.</p>
+  </div>
+
+  <dialog class="modal upload-modal" id="uploadDialog" aria-labelledby="uploadTitle">
+    <form class="modal-card" id="uploadForm">
+      <button class="modal-close" id="closeUpload" type="button" aria-label="Close upload form">×</button>
+      <p class="eyebrow"><span class="eyebrow-line"></span> ADD TO THE ARCADE</p>
+      <h2 id="uploadTitle">Show us what<br><span>you made.</span></h2>
+      <p class="modal-intro">One file, one game. HTML files play here; EXE files are available to download.</p>
+
+      <label class="field-label" for="gameTitle">GAME TITLE</label>
+      <input class="text-field" id="gameTitle" name="title" maxlength="80" placeholder="e.g. Moonlight Delivery" required>
+
+      <div class="field-row">
+        <div class="field-column">
+          <label class="field-label" for="gameCreator">MADE BY</label>
+          <input class="text-field" id="gameCreator" name="creator" maxlength="60" placeholder="Your name">
+        </div>
+        <div class="field-column">
+          <label class="field-label" for="gameDescription">A QUICK NOTE</label>
+          <input class="text-field" id="gameDescription" name="description" maxlength="240" placeholder="What's the game about?">
+        </div>
+      </div>
+
+      <label class="file-picker" for="gameFile" id="filePicker">
+        <span class="file-picker-icon" aria-hidden="true">↥</span>
+        <span class="file-picker-copy"><strong id="fileName">Choose your game file</strong><small>Single .html or .exe file · no app-level size cap</small></span>
+        <span class="file-picker-action">BROWSE</span>
+      </label>
+      <input class="visually-hidden" id="gameFile" name="file" type="file" accept=".html,.exe,text/html,application/x-msdownload">
+      <p class="upload-error" id="uploadError" role="alert" hidden></p>
+      <p class="upload-success" id="uploadSuccess" role="status" hidden></p>
+      <button class="button button-primary upload-submit" id="submitUpload" type="submit">Add to the arcade <span aria-hidden="true">↗</span></button>
+      <p class="upload-disclaimer">Uploads are visible to everyone who can reach this site. Only share games you trust.</p>
+    </form>
+  </dialog>
+
+  <dialog class="modal play-modal" id="playDialog" aria-labelledby="playTitle">
+    <div class="play-card">
+      <header class="play-header">
+        <div>
+          <p class="eyebrow">NOW PLAYING</p>
+          <h2 id="playTitle">Game title</h2>
+          <p id="playByline"></p>
+        </div>
+        <button class="modal-close" id="closePlay" type="button" aria-label="Close game">×</button>
+      </header>
+      <iframe id="gameFrame" title="Game player" sandbox="allow-scripts"></iframe>
+      <p class="play-safety">The game runs in a restricted frame and can't access this page's storage.</p>
+    </div>
+  </dialog>
+</body>
+</html>

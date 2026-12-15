@@ -1,0 +1,49 @@
+# CIT Arcade
+
+A small, self-hosted game library for the CIT community. People who can reach the server can browse and search the shared catalog, upload a single-file HTML game to play in the browser, or upload a Windows `.exe` file for other members to download. The arcade never runs executable files.
+
+## Choose a port
+
+The default port is `8765`. Choose another available port with `-Port`:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\server.ps1 -Port 9000
+```
+
+Then open `http://127.0.0.1:9000`. Use an unprivileged port (1024–65535) when running as a regular user on Linux.
+
+## Run locally
+
+On Windows with PowerShell 5.1 or later:
+
+```powershell
+Set-Location "C:\Apps\CIT Arcade"
+powershell -ExecutionPolicy Bypass -File .\server.ps1
+```
+
+Open [http://127.0.0.1:8765](http://127.0.0.1:8765). Keep the PowerShell window open while using the arcade; press `Ctrl+C` there to stop it. Uploaded games are saved in the `data` folder next to `server.ps1` and remain available after restarting the server.
+
+## Linux server
+
+See the [Linux server guide](LINUX.md) for installing PowerShell 7, choosing a port, sharing the arcade on a trusted network, and optionally running it as a systemd service.
+
+## Share it on your local network
+
+Run the server with a network listener and, optionally, your chosen port:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\server.ps1 -BindAddress 0.0.0.0 -Port 9000
+```
+
+Members on the same trusted network can visit `http://<this-computer's-local-IP>:9000` (find the address with `ipconfig`). Windows Firewall may need to allow PowerShell to accept local network connections. The default listener is local-only; changing the bind address is required for other devices to connect.
+
+## Upload and safety notes
+
+- Upload one `.html` or `.exe` file at a time. There is no application-level file size cap; practical limits depend on available disk space and the clients/network. HTML games must be self-contained to include their assets.
+- HTML games run in a sandboxed frame with scripts enabled for gameplay, but without same-origin access to the arcade page. EXE files are downloads only and are never executed by the server; downloads use the game title as the filename.
+- There are no accounts or upload passcodes: anyone who can reach this server can add games. Run it only on a trusted network and download/open files only from people you trust.
+- This starter server uses plain HTTP and is designed for local or trusted-network use, not direct exposure to the public internet. Public hosting needs HTTPS, access controls, and a moderation/security plan.
+
+## Data and troubleshooting
+
+Game files and metadata are stored in `data`. Back up that folder to keep the catalog. If the chosen port is already in use, select another with `-Port` and use the same port in the URL. If the browser says it cannot reach the library, make sure the server is still running.
