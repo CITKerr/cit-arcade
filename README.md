@@ -2,6 +2,10 @@
 
 A small, self-hosted game library for the CIT community. People who can reach the server can browse and search the shared catalog, upload a single-file HTML game to play in the browser, or upload a Windows `.exe` file for other members to download. The arcade never runs executable files.
 
+## Play online
+
+Open the [CIT Arcade website](https://citkerr.github.io/cit-arcade/?local=1). This static version keeps games in each visitor's browser and does not share uploads. For a shared catalog, use the Docker Compose setup below.
+
 ## Choose a port
 
 The default port is `8765`. Choose another available port with `-Port`:
