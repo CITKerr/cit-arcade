@@ -6,18 +6,18 @@
   <meta name="theme-color" content="#111522">
   <meta name="description" content="A shared arcade for games made by the CIT community.">
   <title>CIT Arcade — made by us, played together</title>
-  <link rel="stylesheet" href="/styles.css">
-  <script src="/app.js" defer></script>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
 </head>
 <body>
   <div class="page-shell">
     <header class="topbar">
-      <a class="brand" href="/" aria-label="CIT Arcade home">
+      <a class="brand" href="index.html" aria-label="CIT Arcade home">
         <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
         <span class="brand-name">CIT<span>ARCADE</span></span>
       </a>
       <div class="topbar-right">
-        <span class="community-pill"><span class="live-dot"></span> COMMUNITY LIBRARY</span>
+        <span class="community-pill"><span class="live-dot"></span> <span id="libraryModeLabel">COMMUNITY LIBRARY</span></span>
         <button class="button button-primary button-small" id="uploadButton" type="button">
           <span class="button-plus" aria-hidden="true">+</span> Upload a game
         </button>
@@ -30,6 +30,7 @@
           <p class="eyebrow"><span class="eyebrow-line"></span> THE CIT GAME ROOM</p>
           <h1>Made by us.<br><span>Played together.</span></h1>
           <p class="hero-description">A little corner of the internet for the games we dream up, build, and share. Pick a game and jump in.</p>
+          <p class="local-mode-note" id="localModeNote" hidden>LOCAL HTML MODE · Games are saved in this browser only. <a href="https://github.com/CITKerr/cit-arcade/blob/main/LINUX.md">Run a shared Linux arcade ↗</a></p>
           <button class="button button-bright" id="heroUploadButton" type="button">
             Share what you made <span aria-hidden="true">↗</span>
           </button>
@@ -109,7 +110,7 @@
     </main>
 
     <footer class="footer">
-      <a class="brand brand-footer" href="/" aria-label="CIT Arcade home">
+      <a class="brand brand-footer" href="index.html" aria-label="CIT Arcade home">
         <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
         <span class="brand-name">CIT<span>ARCADE</span></span>
       </a>
@@ -149,7 +150,7 @@
       <p class="upload-error" id="uploadError" role="alert" hidden></p>
       <p class="upload-success" id="uploadSuccess" role="status" hidden></p>
       <button class="button button-primary upload-submit" id="submitUpload" type="submit">Add to the arcade <span aria-hidden="true">↗</span></button>
-      <p class="upload-disclaimer">Uploads are visible to everyone who can reach this site. Only share games you trust.</p>
+      <p class="upload-disclaimer" id="uploadDisclaimer">Uploads are visible to everyone who can reach this site. Only share games you trust.</p>
     </form>
   </dialog>
 

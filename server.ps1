@@ -249,7 +249,7 @@ function Send-StaticFile {
         "app.js" = "text/javascript; charset=utf-8"
     }
     if ($RelativePath -eq "index.html") {
-        $Context.ResponseHeaders["Content-Security-Policy"] = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"
+        $Context.ResponseHeaders["Content-Security-Policy"] = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; frame-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'"
     }
     $bytes = [System.IO.File]::ReadAllBytes($fullPath)
     Send-Bytes -Context $Context -StatusCode 200 -ContentType $contentTypes[$RelativePath] -Bytes $bytes
@@ -376,6 +376,7 @@ function Handle-Request {
     if ($request.HttpMethod -eq "GET") {
         switch ($path) {
             "/" { Send-StaticFile -Context $Context -RelativePath "index.html"; return }
+            "/index.html" { Send-StaticFile -Context $Context -RelativePath "index.html"; return }
             "/styles.css" { Send-StaticFile -Context $Context -RelativePath "styles.css"; return }
             "/app.js" { Send-StaticFile -Context $Context -RelativePath "app.js"; return }
         }
