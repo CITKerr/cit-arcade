@@ -111,4 +111,4 @@ View logs with `sudo journalctl -u cit-arcade -f`. Uploaded games persist in `/o
 
 ## Security notes
 
-Uploads are open to anyone who can reach the server, and the site uses plain HTTP without accounts. Run it on a trusted network; do not expose it directly to the public internet. If public access is required, put it behind a properly configured HTTPS reverse proxy with authentication and restrict direct access to the PowerShell server. HTML games are sandboxed browser content; `.exe` files are download-only and do not run on the Linux server.
+Uploads and game removal are open to anyone who can reach the server; any visitor can permanently remove any game. The site uses plain HTTP without accounts. Run it on a trusted network; do not expose it directly to the public internet. If public access is required, put it behind a properly configured HTTPS reverse proxy with authentication and restrict direct access to the PowerShell server. HTML games are sandboxed browser content; `.exe` files are download-only and do not run on the Linux server.

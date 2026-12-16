@@ -333,6 +333,29 @@ function Handle-Request {
         return
     }
 
+    if ($request.HttpMethod -eq "DELETE" -and $path -match "^/api/games/([a-f0-9]{32})$") {
+        $id = $Matches[1]
+        $game = Get-GameById -Id $id
+        if ($null -eq $game) {
+            Send-Json -Context $Context -StatusCode 404 -Value @{ error = "Game not found." }
+            return
+        }
+        $extension = [string]$game.extension
+        if ($extension -notin @(".html", ".exe")) {
+            Send-Json -Context $Context -StatusCode 500 -Value @{ error = "The game metadata is invalid." }
+            return
+        }
+
+        $metadataPath = Join-Path $DataDirectory "$id.json"
+        $gamePath = Join-Path $DataDirectory "$id$extension"
+        if (Test-Path -LiteralPath $gamePath -PathType Leaf) {
+            Remove-Item -LiteralPath $gamePath -Force
+        }
+        Remove-Item -LiteralPath $metadataPath -Force
+        Send-Json -Context $Context -StatusCode 200 -Value @{ deleted = $true }
+        return
+    }
+
     if ($request.HttpMethod -eq "GET" -and $path -match "^/api/games/([a-f0-9]{32})/(play|download)$") {
         $id = $Matches[1]
         $action = $Matches[2]

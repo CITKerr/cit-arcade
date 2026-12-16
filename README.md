@@ -34,7 +34,7 @@ Members on the same trusted network can visit `http://<this-computer's-local-IP>
 
 - Upload one `.html` or `.exe` file at a time. There is no application-level file size cap; practical limits depend on available disk space and the clients/network. HTML games must be self-contained to include their assets.
 - HTML games run in a sandboxed frame with scripts enabled for gameplay, but without same-origin access to the arcade page. EXE files are downloads only and are never executed by the server; downloads use the game title as the filename.
-- There are no accounts or upload passcodes: anyone who can reach this server can add games. Run it only on a trusted network and download/open files only from people you trust.
+- There are no accounts or passcodes: anyone who can reach this server can add or permanently remove any game. Run it only on a trusted network and download/open files only from people you trust.
 - This starter server uses plain HTTP and is designed for local or trusted-network use, not direct exposure to the public internet. Public hosting needs HTTPS, access controls, and a moderation/security plan.
 
 ## Data and troubleshooting

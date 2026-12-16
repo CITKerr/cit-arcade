@@ -91,7 +91,11 @@ function buildCard(game, index) {
     }
   }
   const size = makeElement("span", "game-size", `${game.extension === ".html" ? "HTML" : "EXE"} · ${formatSize(game.size)}`);
-  actions.append(action, size);
+  const removeButton = makeElement("button", "button button-outline game-remove", "Remove");
+  removeButton.type = "button";
+  removeButton.setAttribute("aria-label", `Remove ${game.title}`);
+  removeButton.addEventListener("click", () => removeGame(game, removeButton));
+  actions.append(action, size, removeButton);
   info.append(titleRow, meta, description, actions);
   card.append(art, info);
   return card;
@@ -175,6 +179,17 @@ async function saveLocalGame(game) {
   });
 }
 
+async function deleteLocalGame(id) {
+  const database = await openLocalDatabase();
+  return new Promise((resolve, reject) => {
+    const transaction = database.transaction("games", "readwrite");
+    transaction.objectStore("games").delete(id);
+    transaction.oncomplete = () => resolve();
+    transaction.onerror = () => reject(transaction.error || new Error("Couldn't remove the game from this browser."));
+    transaction.onabort = () => reject(transaction.error || new Error("Removing the game was interrupted."));
+  });
+}
+
 async function getLocalGame(id) {
   const database = await openLocalDatabase();
   return new Promise((resolve, reject) => {
@@ -183,6 +198,30 @@ async function getLocalGame(id) {
     request.onsuccess = () => resolve(request.result);
     request.onerror = () => reject(request.error || new Error("Couldn't open the saved game."));
   });
+}
+
+async function removeGame(game, button) {
+  const scope = state.localMode ? "from this browser" : "for everyone";
+  if (!window.confirm(`Remove "${game.title}" ${scope}? This cannot be undone.`)) return;
+
+  button.disabled = true;
+  try {
+    if (state.localMode) {
+      await deleteLocalGame(game.id);
+    } else {
+      const response = await fetch(`/api/games/${encodeURIComponent(game.id)}`, {
+        method: "DELETE",
+        headers: { Accept: "application/json" }
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "The game could not be removed.");
+    }
+    await loadGames();
+  } catch (error) {
+    console.error("Could not remove the game:", error);
+    window.alert(error.message || "The game could not be removed. Try again.");
+    button.disabled = false;
+  }
 }
 
 async function loadGames() {
