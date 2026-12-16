@@ -30,7 +30,7 @@ powershell -ExecutionPolicy Bypass -File .\server.ps1 -Port 8765 -OpenBrowser
 
 ## Run the shared arcade on Linux
 
-See the [Linux server guide](LINUX.md) for installing PowerShell 7, choosing a port, sharing the arcade on a trusted network, and optionally running it as a systemd service.
+See the [Linux server guide](LINUX.md) for running the shared arcade with Docker Compose or directly with PowerShell 7.
 
 ## Share it on your local network
 

@@ -1,0 +1,15 @@
+services:
+  arcade:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "${ARCADE_PORT:-8765}:8765"
+    volumes:
+      - arcade-data:/app/data
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  arcade-data:

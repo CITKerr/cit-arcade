@@ -1,6 +1,30 @@
 # Run CIT Arcade on a Linux server
 
-CIT Arcade's server is a PowerShell script and runs on Linux with PowerShell 7 (`pwsh`). It needs no PowerShell modules or package dependencies. The server stores uploaded games in a `data` folder beside `server.ps1`.
+Choose one of the two server options below. Both run the shared catalog and save uploaded games persistently. Opening `index.html` directly remains a separate browser-local mode; those games are not shared with the Linux server.
+
+## Docker Compose (recommended)
+
+Install Docker Engine and the Docker Compose plugin for your distribution. Clone the repository on the Linux host:
+
+```sh
+git clone https://github.com/CITKerr/cit-arcade.git
+cd cit-arcade
+```
+
+By default, the arcade is available on port `8765`. To choose another host port, create a `.env` file and set `ARCADE_PORT`:
+
+```sh
+printf 'ARCADE_PORT=9000\n' > .env
+docker compose up -d --build
+```
+
+Open `http://<server-ip>:9000` from a device that can reach the Linux host. Find the host's address with `hostname -I`. Allow the selected TCP port through the firewall only for networks that should use the arcade (for example: `sudo ufw allow from 192.168.1.0/24 to any port 9000 proto tcp`; replace the example subnet with your trusted network).
+
+The Compose file runs the server as an unprivileged user, drops Linux capabilities, and stores uploaded games in the persistent `arcade-data` Docker volume. Manage the container with `docker compose logs -f arcade` and `docker compose down`; ordinary shutdowns and rebuilds do not delete uploaded games. Back up the volume before removing it. Avoid `docker compose down -v` unless you intend to delete the saved catalog.
+
+## Run PowerShell directly
+
+CIT Arcade's server also runs on Linux with PowerShell 7 (`pwsh`). It needs no PowerShell modules or package dependencies. The server stores uploaded games in a `data` folder beside `server.ps1`.
 
 ## 1. Install PowerShell 7
 
