@@ -6,22 +6,6 @@ A small, self-hosted game library for the CIT community. People who can reach th
 
 Open the [CIT Arcade website](https://citkerr.github.io/cit-arcade/?local=1). This static version keeps games in each visitor's browser and does not share uploads. For a shared catalog, use the Docker Compose setup below.
 
-## Choose a port
-
-The default port is `8765`. Choose another available port with `-Port`:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\server.ps1 -Port 9000
-```
-
-Then open `http://127.0.0.1:9000`. Use an unprivileged port (1024–65535) when running as a regular user on Linux.
-
-## Run locally from the HTML file
-
-To open the arcade without starting a server, double-click `index.html`. The arcade and game uploads work directly in your browser, without installing anything.
-
-This standalone mode keeps uploads in that browser's local storage on this computer; they are not shared with other browsers or devices. Browser storage quotas apply, and clearing browser data or local-file storage can remove saved games. Back up your game files separately.
-
 ## Run a shared local server
 
 On Windows, double-click `Start Arcade.bat`. Press Enter to use port `8765`, or type an available port. It starts the server and opens the arcade in your browser. Keep the console window open while playing; press `Ctrl+C` there to stop the server. Uploaded games are saved in the `data` folder next to `server.ps1` and remain available after restarting the server.
