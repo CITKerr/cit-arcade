@@ -20,6 +20,10 @@ powershell -ExecutionPolicy Bypass -File .\server.ps1 -Port 8765 -OpenBrowser
 
 See the [Linux server guide](LINUX.md) for running the shared arcade with Docker Compose or directly with PowerShell 7.
 
+## Run it on Proxmox VE
+
+See the separate [Proxmox VE guide](PROXMOX.md) for running the shared arcade in a Linux VM with Docker Compose.
+
 ## Share it on your local network
 
 Run the server with a network listener and, optionally, your chosen port:
